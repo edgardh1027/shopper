@@ -63,12 +63,16 @@ Chosen for this validation stage (low traffic, free tiers, no infra to babysit):
   deployed frontend's origin (comma-separated if there's more than one, e.g. a Pages preview
   URL + the production one) — `api/app/main.py` reads it from that env var and falls back to
   `http://localhost:5173` if unset.
-- **Frontend → Cloudflare Pages**, root directory `web/`, build command `npm run build`,
-  output directory `dist`. Set `VITE_API_URL` in the Pages project's build environment
-  variables to the Render API's public URL (Vite bakes it in at build time — see
+- **Frontend → Cloudflare** (Workers w/ static assets — Cloudflare's dashboard now routes
+  new "Pages"-style deploys through the unified Workers flow, using `wrangler deploy`
+  instead of a separate build-output-directory config). `web/wrangler.jsonc` declares
+  `./dist` as the static assets directory with SPA fallback; `wrangler` is a devDependency
+  so `npx wrangler deploy` resolves without a global install. In the Cloudflare dashboard,
+  set **Path** to `web` (monorepo subfolder) and add `VITE_API_URL` as a build environment
+  variable pointing at the Render API's public URL (Vite bakes it in at build time — see
   `web/.env.example` for the variable name/shape). Chosen over Vercel because Vercel's free
-  Hobby tier disallows commercial use; Cloudflare Pages' free tier doesn't have that
-  restriction and has no bandwidth cap.
+  Hobby tier disallows commercial use; Cloudflare's free tier doesn't have that restriction
+  and has no bandwidth cap.
 - Both `web/.env` and `.env` are gitignored on purpose — deploy-specific values (the actual
   Render/Pages URLs) shouldn't be hardcoded into the repo; they're set as env vars on each
   platform instead.
