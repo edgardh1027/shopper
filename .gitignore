@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+api/.venv/
+
+# Node / frontend
+web/node_modules/
+web/dist/
+
+# Env files (contain machine/deploy-specific values, not secrets today, but
+# keep them local so prod URLs aren't hardcoded into the repo)
+.env
+web/.env
+web/.env.local
+
+# Editor/OS
+.vscode/
+.idea/
+.DS_Store
